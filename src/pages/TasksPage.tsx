@@ -96,12 +96,18 @@ export default function TasksPage() {
     }
 
     async function handleDelete(id: string) {
+        if (!window.confirm('Delete this task?')) {
+            return;
+        }
+
         try {
             await deleteTask({
                 variables: { id },
             });
+
         } catch (error) {
             console.error('Error deleting task:', error);
+            alert('Could not delete task');
         }
     }
 
