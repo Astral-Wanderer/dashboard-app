@@ -9,10 +9,10 @@ export default function ProjectDetailPage() {
     const { id } = useParams<{ id: string }>();
 
     const { loading, error, data } = useQuery<{
-    project: (Project & { tasks: Task[] }) | null;
+        project: (Project & { tasks: Task[] }) | null;
     }>(GET_PROJECT, {
-    variables: { id },
-    skip: !id,
+        variables: { id },
+        skip: !id,
     });
 
     if (!id) return <p>Project ID missing.</p>;
@@ -20,16 +20,14 @@ export default function ProjectDetailPage() {
     if (loading) return <LoadingSpinner />;
 
     if (error) {
-    return <p>Error: {error.message}</p>;
+        return <p>Error: {error.message}</p>;
     }
 
     if (!data?.project) {
-    return <p>Project not found.</p>;
+        return <p>Project not found.</p>;
     }
 
     const { project } = data;
-
-    if (!project) return <p>Project not found.</p>;
 
     return (
         <div>
